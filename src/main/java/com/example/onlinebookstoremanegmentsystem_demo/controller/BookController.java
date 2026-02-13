@@ -1,35 +1,38 @@
 package com.example.onlinebookstoremanegmentsystem_demo.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.stereotype.Service;
-import org.springframework.ui.Model;
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+import com.example.onlinebookstoremanegmentsystem_demo.Service.BookService;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequestMapping("/books")
+@RequiredArgsConstructor
 public class BookController {
 
-    @Autowired
-    private BookService bookService;
+    private final BookService service;
 
-    @GetMapping("/viewbook")
-    public String viewBook(Model model) {
-        model.addAttribute("books", bookService.getAllBooks());
-        return "book";
+    @PostMapping
+    public Book addBook(@RequestBody Book book) {
+        return service.addBook(book);
     }
 
-    @PostMapping("/addbook")
-    public String addBook(Book book) {
-        bookService.saveBook(book);
-        return "redirect:/admin/dashboard";
+    @GetMapping
+    public List<Book> getAllBooks() {
+        return service.getAllBooks();
     }
 
-    @GetMapping("/delete/{id}")
-    public String deleteBook(@PathVariable int id) {
-        bookService.deleteBook(id);
-        return "redirect:/admin/dashboard";
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        service.deleteBook(id);
     }
 }

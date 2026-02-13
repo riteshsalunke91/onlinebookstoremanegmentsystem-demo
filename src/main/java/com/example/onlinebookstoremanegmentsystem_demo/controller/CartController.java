@@ -1,35 +1,41 @@
 package com.example.onlinebookstoremanegmentsystem_demo.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 
+import com.example.onlinebookstoremanegmentsystem_demo.Model.Cart;
+import com.example.onlinebookstoremanegmentsystem_demo.Service.CartService;
 
+import lombok.RequiredArgsConstructor;
 
-@Controller
+@RestController
 @RequestMapping("/cart")
-
+@RequiredArgsConstructor
 public class CartController {
 
-    @Autowired
+    private final CartService service;
 
-    private CartService  cartService;
+    @PostMapping("/add")
+    public Cart addToCart(@RequestParam Long userId,
+                          @RequestParam Long bookId,
+                          @RequestParam int quantity) {
+        return service.addToCart(userId, bookId, quantity);
+    }
 
-@GetMapping("/add/{BookId}")
-public String addTocart(@PathVariable int BookId) {
-    cartService. addTocart(BookId)
-    return "book";
-}
+    @GetMapping("/{userId}")
+    public List<Cart> getCart(@PathVariable Long userId) {
+        return service.getUserCart(userId);
+    }
 
-    @GetMapping("viewcart")
-    public String viewcart(Model model){
-     model.addAllAttributes("cartitems", cartService. getallitems() );
-     return "cart";
+    @DeleteMapping("/{id}")
+    public void remove(@PathVariable Long id) {
+        service.removeFromCart(id);
     }
 }
