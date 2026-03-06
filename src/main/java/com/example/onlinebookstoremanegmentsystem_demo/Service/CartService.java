@@ -1,11 +1,16 @@
 package com.example.onlinebookstoremanegmentsystem_demo.Service;
 
+
+
+import java.awt.print.Book;
 import java.util.List;
 
+import com.example.onlinebookstoremanegmentsystem_demo.Model.BookModel;
 import org.springframework.stereotype.Service;
 
-import com.example.onlinebookstoremanegmentsystem_demo.Model.Cart;
-import com.example.onlinebookstoremanegmentsystem_demo.Model.User;
+
+import com.example.onlinebookstoremanegmentsystem_demo.Model.CartModel;
+import com.example.onlinebookstoremanegmentsystem_demo.Model.UserModel;
 import com.example.onlinebookstoremanegmentsystem_demo.Repository.BookRepository;
 import com.example.onlinebookstoremanegmentsystem_demo.Repository.CartRepository;
 import com.example.onlinebookstoremanegmentsystem_demo.Repository.UserRepository;
@@ -20,20 +25,20 @@ public class CartService {
     private final UserRepository userRepo;
     private final BookRepository bookRepo;
 
-    public Cart addToCart(Long userId, Long bookId, int quantity) {
+    public CartModel addToCart(Long userId, Long bookId, int quantity) {
 
-        User user = userRepo.findById(userId).orElseThrow();
+        UserModel user = userRepo.findById(userId).orElseThrow();
         Book book = bookRepo.findById(bookId).orElseThrow();
 
-        Cart cart = new Cart();
+        CartModel cart = new CartModel();
         cart.setUser(user);
-        cart.setBook(book);
+        cart.setBook(new BookModel());
         cart.setQuantity(quantity);
 
         return cartRepo.save(cart);
     }
 
-    public List<Cart> getUserCart(Long userId) {
+    public List<CartModel> getUserCart(Long userId) {
         return cartRepo.findByUserId(userId);
     }
 
