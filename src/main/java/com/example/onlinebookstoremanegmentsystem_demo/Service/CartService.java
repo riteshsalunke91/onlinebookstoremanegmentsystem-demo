@@ -2,7 +2,7 @@ package com.example.onlinebookstoremanegmentsystem_demo.Service;
 
 
 
-import java.awt.print.Book;
+
 import java.util.List;
 
 import com.example.onlinebookstoremanegmentsystem_demo.Model.BookModel;
@@ -28,7 +28,7 @@ public class CartService {
     public CartModel addToCart(Long userId, Long bookId, int quantity) {
 
         UserModel user = userRepo.findById(userId).orElseThrow();
-        Book book = bookRepo.findById(bookId).orElseThrow();
+        BookModel book = bookRepo.findById(bookId).orElseThrow();
 
         CartModel cart = new CartModel();
         cart.setUser(user);

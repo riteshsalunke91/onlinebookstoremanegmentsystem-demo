@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html>
 <head>
 
@@ -55,13 +55,13 @@
     </tr>
     </thead>
 
-    <tbody id="bookTable">
-
+    <!-- <tbody id="bookTable"> -->
+<tbody id="bookTable"></tbody>
     </tbody>
 
-</table>
+</table> -->
 
-<script>
+<!-- <script>
 
     fetch("/books")
     .then(res=>res.json())
@@ -102,6 +102,170 @@
     })
 
     }
+
+</script> -->
+
+<!-- <script>
+
+function loadBooks(){
+
+fetch("/books")
+.then(response => response.json())
+.then(data => {
+
+let table="";
+
+data.forEach(book => {
+
+table += `
+<tr>
+<td>${book.id}</td>
+<td>${book.title}</td>
+<td>${book.author}</td>
+<td>${book.price}</td>
+<td>
+<button onclick="addCart(${book.id})">Add Cart</button>
+</td>
+</tr>
+`;
+
+});
+
+document.getElementById("bookTable").innerHTML = table;
+
+});
+
+}
+
+window.onload = loadBooks;
+
+</script> -->
+
+<!-- <script>
+
+fetch("/books")
+.then(res=>res.json())
+.then(data=>{
+
+let table="";
+
+data.forEach(book=>{
+
+table += `
+<tr>
+<td>${book.id}</td>
+<td>${book.title}</td>
+<td>${book.author}</td>
+<td>${book.price}</td>
+<td>${book.stock}</td>
+</tr>
+`
+
+})
+
+document.getElementById("bookTable").innerHTML=table;
+
+})
+
+</script> -->
+<!-- 
+fetch("/books")
+.then(res=>res.json())
+.then(data=>{
+
+let table="";
+
+data.forEach(book=>{
+
+table += `
+<tr>
+<td>${book.id}</td>
+<td>${book.title}</td>
+<td>${book.author}</td>
+<td>${book.price}</td>
+<td>${book.stock}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("bookTable").innerHTML = table;
+
+});
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Book Store</title>
+
+<style>
+table{
+width:80%;
+margin:auto;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid black;
+padding:10px;
+text-align:center;
+}
+
+h1{
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Book Store</h1>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Title</th>
+<th>Author</th>
+<th>Price</th>
+<th>Stock</th>
+</tr>
+</thead>
+
+<tbody id="bookTable"></tbody>
+
+</table>
+
+<script>
+
+fetch("/books")
+.then(res => res.json())
+.then(data => {
+
+let table="";
+
+data.forEach(book => {
+
+table += `
+<tr>
+<td>${book.id}</td>
+<td>${book.title}</td>
+<td>${book.author}</td>
+<td>${book.price}</td>
+<td>${book.stock}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("bookTable").innerHTML = table;
+
+});
 
 </script>
 

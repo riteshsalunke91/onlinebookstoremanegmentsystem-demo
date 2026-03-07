@@ -2,11 +2,11 @@ package com.example.onlinebookstoremanegmentsystem_demo.Service;
 
 
 
-import java.awt.print.Book;
+
 import java.util.List;
 
+import com.example.onlinebookstoremanegmentsystem_demo.Model.BookModel;
 import org.springframework.stereotype.Service;
-
 
 import com.example.onlinebookstoremanegmentsystem_demo.Repository.BookRepository;
 
@@ -18,11 +18,11 @@ public class BookService {
 
     private final BookRepository repo;
 
-    public Book addBook(Book book) {
+    public BookModel addBook(BookModel book) {
         return repo.save(book);
     }
 
-    public List<Book> getAllBooks() {
+    public List<BookModel> getAllBooks() {
         return repo.findAll();
     }
 
