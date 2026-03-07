@@ -1,81 +1,105 @@
-```html
 <!DOCTYPE html>
 <html>
 <head>
-<title> Register</title>
+<title>User Register</title>
 
 <style>
 
-body{
-    font-family: Arial, sans-serif;
-    background: linear-gradient(to right,#667eea,#764ba2);
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    height:100vh;
+    background: linear-gradient(135deg,#667eea,#764ba2);
 }
 
+/* Card */
 .container{
-    width:350px;
+    width:360px;
     background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
     text-align:center;
+    animation:fadeIn 1s;
 }
 
 h2{
-    margin-bottom:20px;
+    margin-bottom:25px;
     color:#333;
 }
 
+/* Inputs */
 input,select{
     width:100%;
-    padding:10px;
+    padding:12px;
     margin:10px 0;
-    border-radius:6px;
-    border:1px solid #ccc;
+    border-radius:8px;
+    border:1px solid #ddd;
     font-size:14px;
+    transition:0.3s;
 }
 
 input:focus,select:focus{
     border-color:#667eea;
+    box-shadow:0 0 5px rgba(102,126,234,0.5);
     outline:none;
 }
 
+/* Button */
 button{
     width:100%;
-    padding:10px;
-    background:#667eea;
-    color:white;
+    padding:12px;
+    margin-top:10px;
     border:none;
-    border-radius:6px;
+    border-radius:8px;
+    background:linear-gradient(to right,#667eea,#764ba2);
+    color:white;
     font-size:16px;
+    font-weight:bold;
     cursor:pointer;
     transition:0.3s;
 }
 
 button:hover{
-    background:#5a67d8;
-    transform:scale(1.03);
+    transform:translateY(-2px);
+    box-shadow:0 8px 15px rgba(0,0,0,0.2);
 }
 
+/* Message */
 #msg{
-    margin-top:10px;
-    color:green;
+    margin-top:15px;
     font-size:14px;
+    color:green;
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="container">
 
-<h2>📝 User Register</h2>
+<h2> Create Account</h2>
 
 <input type="text" id="name" placeholder="Enter Name">
 
@@ -114,11 +138,10 @@ body:JSON.stringify(user)
 })
 .then(res=>res.json())
 .then(data=>{
-
-alert("User Registered Successfully 🎉");
-
+document.getElementById("msg").innerText="User Registered Successfully 🎉";
+setTimeout(()=>{
 window.location.href="index.html";
-
+},1500)
 })
 
 }
@@ -127,4 +150,3 @@ window.location.href="index.html";
 
 </body>
 </html>
-```
